@@ -208,7 +208,7 @@ private fun SourceCredit(camera: Camera) {
 @Composable
 private fun CameraView(camera: Camera, modifier: Modifier) {
     when (camera.type) {
-        StreamType.HLS -> HlsPlayer(camera.url, modifier)
+        StreamType.HLS -> HlsPlayer(camera.url, camera.referer, modifier)
         StreamType.IMAGE -> RefreshingImage(camera.url, camera.refreshSeconds, modifier)
     }
 }
@@ -242,12 +242,12 @@ private fun RefreshingImage(url: String, refreshSeconds: Int, modifier: Modifier
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun HlsPlayer(url: String, modifier: Modifier) {
+private fun HlsPlayer(url: String, referer: String?, modifier: Modifier) {
     val context = LocalContext.current
     var buffering by remember(url) { mutableStateOf(true) }
     var failed by remember(url) { mutableStateOf(false) }
 
-    val player = remember(url) { buildPlayer(context, url) }
+    val player = remember(url) { buildPlayer(context, url, referer) }
 
     DisposableEffect(player) {
         val listener = object : Player.Listener {
@@ -333,10 +333,10 @@ private fun HlsPlayer(url: String, modifier: Modifier) {
 }
 
 @OptIn(UnstableApi::class)
-private fun buildPlayer(context: Context, url: String): ExoPlayer {
+private fun buildPlayer(context: Context, url: String, referer: String?): ExoPlayer {
     val httpFactory = DefaultHttpDataSource.Factory()
         .setUserAgent(CameraRepository.USER_AGENT)
-        .setDefaultRequestProperties(mapOf("Referer" to CameraRepository.REFERER))
+        .setDefaultRequestProperties(if (referer != null) mapOf("Referer" to referer) else emptyMap())
         .setAllowCrossProtocolRedirects(true)
         .setConnectTimeoutMs(10_000)
         .setReadTimeoutMs(15_000)

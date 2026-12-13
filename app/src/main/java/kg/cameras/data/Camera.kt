@@ -37,6 +37,8 @@ data class Camera(
     val sourceUrl: String,
     val refreshSeconds: Int = 60,
     val order: Int = 0,
+    /** Заголовок Referer для запросов к потоку и превью. */
+    val referer: String? = null,
 ) {
     fun displayName(lang: String): String =
         names[lang] ?: names["ru"] ?: names["en"] ?: names.values.firstOrNull() ?: id

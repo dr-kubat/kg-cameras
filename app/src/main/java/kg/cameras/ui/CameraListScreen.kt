@@ -187,7 +187,7 @@ fun CameraListScreen(state: UiState, viewModel: MainViewModel) {
                             onToggleFavorite = { viewModel.toggleFavorite(cam.id) },
                         )
                     }
-                    item(span = { GridItemSpan(maxLineSpan) }) { KtCredit() }
+                    item(span = { GridItemSpan(maxLineSpan) }) { SourcesCredit() }
                 }
             }
         }
@@ -242,7 +242,7 @@ private fun CameraCard(
                 AsyncImage(
                     model = ImageRequest.Builder(context)
                         .data(camera.previewUrl)
-                        .addHeader("Referer", CameraRepository.REFERER)
+                        .apply { camera.referer?.let { addHeader("Referer", it) } }
                         .crossfade(true)
                         .build(),
                     contentDescription = null,
@@ -280,7 +280,7 @@ private fun CameraCard(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                stringResource(camera.region.title),
+                stringResource(camera.region.title) + " · " + camera.sourceName,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -299,19 +299,33 @@ fun Badge(text: String, color: Color, modifier: Modifier = Modifier) {
     }
 }
 
+/** Подписи источников внизу списка. */
+@Composable
+fun SourcesCredit() {
+    Column {
+        KtCredit()
+        CreditLink(stringResource(R.string.elcat_credit), CameraRepository.ELCAT_SITE)
+    }
+}
+
 /** Ссылка на источник: условие Кыргызтелекома при ретрансляции. */
 @Composable
 fun KtCredit(modifier: Modifier = Modifier) {
+    CreditLink(stringResource(R.string.kt_credit), CameraRepository.KT_BASE, modifier)
+}
+
+@Composable
+fun CreditLink(text: String, url: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     Text(
-        stringResource(R.string.kt_credit),
+        text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.primary,
         textAlign = TextAlign.Center,
         modifier = modifier
             .fillMaxWidth()
             .clickable {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CameraRepository.KT_BASE)))
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             }
             .padding(12.dp),
     )
