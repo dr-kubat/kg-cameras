@@ -32,4 +32,17 @@
     <string name="region_jalal_abad">Жалал-Абад</string>
     <string name="region_batken">Баткен</string>
     <string name="region_other">Башкалар</string>
+    <string name="about">Колдонмо жөнүндө</string>
+    <string name="about_description">Кыргызстандын ачык онлайн-камералары: шаарлар, жолдор, ашуулар жана Ысык-Көл.</string>
+    <string name="author">Автор: %1$s</string>
+    <string name="version">Версия %1$s</string>
+    <string name="open_github">GitHub\'тагы долбоор</string>
+    <string name="check_updates">Жаңылоолорду текшерүү</string>
+    <string name="checking_updates">Текшерилүүдө…</string>
+    <string name="up_to_date">Сизде акыркы версия орнотулган</string>
+    <string name="update_available">Жаңы версия жеткиликтүү: %1$s</string>
+    <string name="update_error">Жаңылоолорду текшерүү мүмкүн болгон жок. Интернетке туташууну текшериңиз.</string>
+    <string name="download">Жүктөп алуу</string>
+    <string name="later">Кийинчерээк</string>
+    <string name="close">Жабуу</string>
 </resources>

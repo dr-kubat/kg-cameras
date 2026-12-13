@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import kg.cameras.data.Camera
 import kg.cameras.data.CameraRepository
 import kg.cameras.data.FavoritesStore
+import kg.cameras.data.UpdateChecker
 import kg.cameras.data.Weather
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +21,14 @@ sealed interface Filter {
     data class ByRegion(val regionKey: String) : Filter
 }
 
+sealed interface UpdateState {
+    data object Idle : UpdateState
+    data object Checking : UpdateState
+    data object UpToDate : UpdateState
+    data object Error : UpdateState
+    data class Available(val info: UpdateChecker.UpdateInfo) : UpdateState
+}
+
 data class UiState(
     val cameras: List<Camera> = emptyList(),
     val loading: Boolean = true,
@@ -28,6 +37,8 @@ data class UiState(
     val filter: Filter = Filter.All,
     val query: String = "",
     val selectedId: String? = null,
+    val update: UpdateState = UpdateState.Idle,
+    val updateBannerDismissed: Boolean = false,
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -40,7 +51,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         refresh()
+        checkForUpdates(silent = true)
     }
+
+    /** silent = true: тихая проверка при запуске, ошибки не показываем. */
+    fun checkForUpdates(silent: Boolean = false) {
+        if (_state.value.update == UpdateState.Checking) return
+        if (!silent) _state.update { it.copy(update = UpdateState.Checking) }
+        viewModelScope.launch {
+            val result = runCatching { UpdateChecker.check() }
+            _state.update { st ->
+                val info = result.getOrNull()
+                val newState = when {
+                    info == null -> if (silent) st.update else UpdateState.Error
+                    info.isNewer -> UpdateState.Available(info)
+                    else -> if (silent) st.update else UpdateState.UpToDate
+                }
+                st.copy(update = newState)
+            }
+        }
+    }
+
+    fun dismissUpdateBanner() = _state.update { it.copy(updateBannerDismissed = true) }
 
     fun refresh() {
         _state.update { it.copy(loading = true) }

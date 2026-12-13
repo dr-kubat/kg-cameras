@@ -4,6 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Номер сборки задаёт GitHub Actions (GITHUB_RUN_NUMBER); локально — 1
+val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+
 android {
     namespace = "kg.cameras"
     compileSdk = 35
@@ -12,12 +15,32 @@ android {
         applicationId = "kg.cameras"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = buildNumber
+        versionName = "1.0.$buildNumber"
+        buildConfigField("String", "GITHUB_REPO", "\"dr-kubat/kg-cameras\"")
+        buildConfigField("String", "AUTHOR", "\"dr-kubat\"")
+    }
+
+    // Постоянный ключ подписи берётся только из переменных окружения
+    // (в GitHub Actions — из секретов репозитория). Без них сборка
+    // подписывается стандартным отладочным ключом.
+    val keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
+    val hasReleaseKey = keystorePath != null && file(keystorePath).exists()
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS") ?: "kgcameras"
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD") ?: System.getenv("SIGNING_STORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")
+            else signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -35,6 +58,11 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 }
 

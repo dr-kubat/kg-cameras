@@ -11,3 +11,8 @@
 *.apk
 *.aab
 !gradle/wrapper/gradle-wrapper.jar
+
+# ключи подписи никогда не коммитим
+*.jks
+*.keystore
+keystore/

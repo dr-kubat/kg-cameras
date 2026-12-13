@@ -22,13 +22,30 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Decode signing key from secrets (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build release APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          # пустые секреты не должны перекрывать значения по умолчанию
+          if [ -z "$SIGNING_KEY_ALIAS" ]; then unset SIGNING_KEY_ALIAS; fi
+          if [ -z "$SIGNING_KEY_PASSWORD" ]; then unset SIGNING_KEY_PASSWORD; fi
+          if [ -z "$SIGNING_KEYSTORE_PATH" ]; then echo "::warning::Секрет SIGNING_KEYSTORE_BASE64 не задан — APK подписан отладочным ключом, обновления поверх не встанут"; fi
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk kg-cameras.apk
+        run: cp app/build/outputs/apk/release/app-release.apk kg-cameras.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -40,8 +57,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Последняя сборка
+          name: Камеры КР 1.0.${{ github.run_number }}
           body: |
+            Версия 1.0.${{ github.run_number }}
+            versionCode: ${{ github.run_number }}
+
             Автоматическая сборка из ветки main (${{ github.sha }}).
             Скачайте kg-cameras.apk на телефон и установите (нужно разрешить установку из неизвестных источников).
           prerelease: true

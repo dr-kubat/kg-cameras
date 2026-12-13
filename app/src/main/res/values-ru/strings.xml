@@ -32,4 +32,17 @@
     <string name="region_jalal_abad">Джалал-Абад</string>
     <string name="region_batken">Баткен</string>
     <string name="region_other">Другие</string>
+    <string name="about">О приложении</string>
+    <string name="about_description">Публичные онлайн-камеры Кыргызстана: города, трассы, перевалы и Иссык-Куль.</string>
+    <string name="author">Автор: %1$s</string>
+    <string name="version">Версия %1$s</string>
+    <string name="open_github">Проект на GitHub</string>
+    <string name="check_updates">Проверить обновления</string>
+    <string name="checking_updates">Проверяю…</string>
+    <string name="up_to_date">У вас последняя версия</string>
+    <string name="update_available">Доступна новая версия %1$s</string>
+    <string name="update_error">Не удалось проверить обновления. Проверьте подключение к интернету.</string>
+    <string name="download">Скачать</string>
+    <string name="later">Позже</string>
+    <string name="close">Закрыть</string>
 </resources>

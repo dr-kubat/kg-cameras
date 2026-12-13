@@ -32,4 +32,17 @@
     <string name="region_jalal_abad">Jalal-Abad</string>
     <string name="region_batken">Batken</string>
     <string name="region_other">Other</string>
+    <string name="about">About</string>
+    <string name="about_description">Live public webcams of Kyrgyzstan: cities, roads, mountain passes and Issyk-Kul.</string>
+    <string name="author">Author: %1$s</string>
+    <string name="version">Version %1$s</string>
+    <string name="open_github">Project on GitHub</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking_updates">Checking…</string>
+    <string name="up_to_date">You have the latest version</string>
+    <string name="update_available">New version %1$s is available</string>
+    <string name="update_error">Could not check for updates. Check your connection.</string>
+    <string name="download">Download</string>
+    <string name="later">Later</string>
+    <string name="close">Close</string>
 </resources>

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
@@ -92,6 +93,7 @@ fun CameraListScreen(state: UiState, viewModel: MainViewModel) {
     val lang = currentLang()
     var showLanguage by rememberSaveable { mutableStateOf(false) }
     var showSearch by rememberSaveable { mutableStateOf(false) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
 
     val regionsPresent = remember(state.cameras) {
         Region.entries.filter { r -> state.cameras.any { it.region == r } }
@@ -127,6 +129,9 @@ fun CameraListScreen(state: UiState, viewModel: MainViewModel) {
                     IconButton(onClick = { showLanguage = true }) {
                         Icon(Icons.Filled.Language, contentDescription = stringResource(R.string.language))
                     }
+                    IconButton(onClick = { showAbout = true }) {
+                        Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.about))
+                    }
                 },
             )
         },
@@ -134,6 +139,10 @@ fun CameraListScreen(state: UiState, viewModel: MainViewModel) {
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (state.loading) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+            val upd = state.update
+            if (upd is UpdateState.Available && !state.updateBannerDismissed) {
+                UpdateBanner(upd.info, onLater = viewModel::dismissUpdateBanner)
             }
             if (state.offline && !state.loading) {
                 Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
@@ -195,6 +204,13 @@ fun CameraListScreen(state: UiState, viewModel: MainViewModel) {
 
     if (showLanguage) {
         LanguageDialog(onDismiss = { showLanguage = false })
+    }
+    if (showAbout) {
+        AboutDialog(
+            update = state.update,
+            onCheckUpdates = { viewModel.checkForUpdates() },
+            onDismiss = { showAbout = false },
+        )
     }
 }
 
