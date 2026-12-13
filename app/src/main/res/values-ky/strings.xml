@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">КР камералары</string>
+    <string name="filter_all">Баары</string>
+    <string name="filter_favorites">Тандалгандар</string>
+    <string name="refresh">Жаңылоо</string>
+    <string name="language">Тил</string>
+    <string name="language_system">Системадагыдай</string>
+    <string name="offline_notice">Байланыш жок: сакталган камералар тизмеси көрсөтүлүүдө</string>
+    <string name="no_favorites">Тандалгандар азырынча бош. Кошуу үчүн камерадагы жүрөкчөнү басыңыз.</string>
+    <string name="no_cameras">Камералар табылган жок</string>
+    <string name="live">ТҮЗ ЭФИР</string>
+    <string name="photo">СҮРӨТ</string>
+    <string name="stream_error">Трансляцияны жүктөө мүмкүн болгон жок. Камера азыр иштебей жаткандыр.</string>
+    <string name="retry">Кайталоо</string>
+    <string name="back">Артка</string>
+    <string name="fullscreen">Толук экран</string>
+    <string name="add_favorite">Тандалгандарга кошуу</string>
+    <string name="remove_favorite">Тандалгандардан алып салуу</string>
+    <string name="source_credit">Булак: %1$s</string>
+    <string name="kt_credit">Трансляциялар: «Кыргызтелеком» ААК, online.kt.kg</string>
+    <string name="cancel">Жокко чыгаруу</string>
+    <string name="search">Издөө</string>
+
+    <string name="region_bishkek">Бишкек</string>
+    <string name="region_chuy">Чүй</string>
+    <string name="region_issyk_kul">Ысык-Көл</string>
+    <string name="region_naryn">Нарын</string>
+    <string name="region_talas">Талас</string>
+    <string name="region_osh">Ош</string>
+    <string name="region_jalal_abad">Жалал-Абад</string>
+    <string name="region_batken">Баткен</string>
+    <string name="region_other">Башкалар</string>
+</resources>

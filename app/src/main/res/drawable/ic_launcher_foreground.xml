@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Камера на фоне гор, 108x108 (безопасная зона 66x66 по центру) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- горы -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M24,76 L42,52 L52,63 L62,48 L84,76 Z" />
+    <!-- корпус камеры -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,40 L64,40 A4,4 0 0 1 68,44 L68,66 A4,4 0 0 1 64,70 L32,70 A4,4 0 0 1 28,66 L28,44 A4,4 0 0 1 32,40 Z" />
+    <!-- объектив-раструб -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,50 L82,43 L82,67 L70,60 Z" />
+    <!-- красная точка записи -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M40,49 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

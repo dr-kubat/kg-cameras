@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KG Cameras</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="refresh">Refresh</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="offline_notice">No connection: showing the saved camera list</string>
+    <string name="no_favorites">No favorites yet. Tap the heart on a camera to add it.</string>
+    <string name="no_cameras">No cameras found</string>
+    <string name="live">LIVE</string>
+    <string name="photo">PHOTO</string>
+    <string name="stream_error">Could not load the stream. The camera may be offline.</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="fullscreen">Full screen</string>
+    <string name="add_favorite">Add to favorites</string>
+    <string name="remove_favorite">Remove from favorites</string>
+    <string name="source_credit">Source: %1$s</string>
+    <string name="kt_credit">Streams: Kyrgyztelecom OJSC, online.kt.kg</string>
+    <string name="cancel">Cancel</string>
+    <string name="search">Search</string>
+
+    <string name="region_bishkek">Bishkek</string>
+    <string name="region_chuy">Chuy</string>
+    <string name="region_issyk_kul">Issyk-Kul</string>
+    <string name="region_naryn">Naryn</string>
+    <string name="region_talas">Talas</string>
+    <string name="region_osh">Osh</string>
+    <string name="region_jalal_abad">Jalal-Abad</string>
+    <string name="region_batken">Batken</string>
+    <string name="region_other">Other</string>
+</resources>
