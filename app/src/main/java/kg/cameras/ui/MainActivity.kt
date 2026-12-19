@@ -12,6 +12,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -25,6 +26,9 @@ class MainActivity : AppCompatActivity() {
         setContent {
             AppTheme {
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                // Хранит состояние экрана списка (позицию прокрутки, поиск),
+                // пока открыта камера, чтобы вернуться на то же место.
+                val screenStates = rememberSaveableStateHolder()
                 val selected = state.cameras.firstOrNull { it.id == state.selectedId }
                 if (selected != null) {
                     BackHandler { viewModel.select(null) }
@@ -36,7 +40,9 @@ class MainActivity : AppCompatActivity() {
                         onBack = { viewModel.select(null) },
                     )
                 } else {
-                    CameraListScreen(state = state, viewModel = viewModel)
+                    screenStates.SaveableStateProvider("camera_list") {
+                        CameraListScreen(state = state, viewModel = viewModel)
+                    }
                 }
             }
         }
